@@ -28,7 +28,7 @@ export class AdminMaterialsService {
         try {
             await client.query('BEGIN');
 
-            const subjectRes = await client.query('SELECT id FROM subjects WHERE slug = $1', [data.subject]);
+            const subjectRes = await client.query('SELECT id FROM subjects WHERE slug = $1 OR id::text = $1 LIMIT 1', [data.subject]);
             if (subjectRes.rows.length === 0) {
                 throw { statusCode: 404, message: `Subject '${data.subject}' not found in database.` };
             }

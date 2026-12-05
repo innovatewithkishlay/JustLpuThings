@@ -2,13 +2,13 @@
  * Run once to seed the admin account into the production Neon DB.
  * Usage: npx ts-node seed-admin.ts
  */
-import bcrypt from 'bcrypt';
+import bcrypt from 'bcryptjs';
 import { pool } from './src/config/db';
 
 async function seedAdmin() {
-    const email = 'guddu@lputhing.com';
-    const password = 'guddukishu19@';
-    const name = 'Guddu Admin';
+    const email = process.env.ADMIN_SEED_EMAIL || 'admin@justlputhings.local';
+    const password = process.env.ADMIN_SEED_PASSWORD || 'ChangeMe123!';
+    const name = process.env.ADMIN_SEED_NAME || 'Platform Admin';
 
     const hash = await bcrypt.hash(password, 12);
 

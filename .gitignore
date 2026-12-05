@@ -1,0 +1,48 @@
+# Dependencies
+node_modules/
+/.pnp
+.pnp.*
+
+# Environment files
+.env
+.env*.local
+.env.development
+.env.production
+.env.test
+!.env.example
+
+# Build & compiled outputs
+dist/
+.next/
+out/
+build/
+*.tsbuildinfo
+
+# Logs & debuggers
+*.log
+startup.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# Testing & Coverage
+coverage/
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Certificates, keys, and cloud secrets
+*.pem
+*.key
+*.pfx
+*.crt
+*.p12
+*.cer
+
+
+uploads/
+backend/uploads/

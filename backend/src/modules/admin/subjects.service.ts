@@ -62,9 +62,7 @@ export class AdminSubjectsService {
                 throw { statusCode: 404, message: `Semester ${semesterNumber} not found.` };
             }
 
-            if (!semRes.rows[0].is_active) {
-                throw { statusCode: 403, message: `Semester ${semesterNumber} is not active. Please activate it first.` };
-            }
+            // Admins can register subjects for any valid semester (active or pending launch)
 
             const semesterId = semRes.rows[0].id;
 
