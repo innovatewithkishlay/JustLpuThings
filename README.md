@@ -85,7 +85,7 @@ cd JUSTLPUTHINGS
 ### 2. Backend Environment Variables (`/backend/.env`)
 ```env
 PORT=8000
-FRONTEND_URL=https://justlputhings.com
+FRONTEND_URL=http://localhost:3000
 DATABASE_URL=your_postgres_url
 REDIS_URL=your_redis_url
 JWT_ACCESS_SECRET=your_secret
@@ -94,9 +94,13 @@ R2_SECRET_ACCESS_KEY=your_secret
 R2_BUCKET_NAME=your_bucket
 ```
 
+Replace `DATABASE_URL` with a real PostgreSQL connection URL. The example
+placeholder host is not a valid database server and will prevent the backend
+from starting.
+
 ### 3. Frontend Environment Variables (`/frontend/.env.local`)
 ```env
-NEXT_PUBLIC_API_BASE_URL=https://api.justlputhings.com/api/v1
+NEXT_PUBLIC_API_BASE_URL=http://localhost:8000/api/v1
 ```
 
 ### 4. Start Development
